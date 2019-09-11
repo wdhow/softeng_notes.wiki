@@ -24,3 +24,17 @@ from PySide2.QtCore import Qt
 QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
 app = QApplication(sys.argv)
 ```
+
+### Set and access metadata with QStandardItem
+Setting
+```Python
+model = QStandardItemModel()
+item = QStandardItem('label')
+item.setData(['useful','information','here'], Qt.UserRole)
+model.appendRow(item)
+```
+
+Getting
+```Python
+metadata = model.data(model.index(0,0), Qt.UserRole)
+```
