@@ -1,9 +1,19 @@
 # General
 ### Accessing list items without throwing exceptions
-Sometime you need to grab list items even if you don't know if they exist yet. This can result in exceptions being thrown, but a way to get around that is by converting the list to a dict, then using `dict.get()` to access the list.
+Sometimes you need to grab list items even if you don't know if they exist yet. This can result in exceptions being thrown, but a way to get around that is by converting the list to a dict, then using `dict.get()` to access the list.
 ```Python
 ls = ['a', 'b', 'c']
 dict(enumerate(ls)).get(3)
+```
+
+### Zipping two lists of uneven lengths together
+Useful for generating key/pair values.
+```Python
+>>> import itertools
+>>> list_a = ['a']
+>>> list_b = ['b', 'c', 'd']
+>>> print(tuple(zip(itertools.cycle(list_a), list_b))
+(('a', 'b'), ('a', 'c'), ('a', 'd'))
 ```
 
 # PyQt5 / PySide2
