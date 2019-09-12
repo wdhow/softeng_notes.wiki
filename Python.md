@@ -7,7 +7,7 @@ dict(enumerate(ls)).get(3)
 ```
 
 ### Zipping two lists of uneven lengths together
-Useful for generating key/pair values.
+Useful for flattening lists:
 ```Python
 >>> import itertools
 >>> list_a = ['a']
@@ -38,3 +38,18 @@ Getting
 ```Python
 metadata = model.data(model.index(0,0), Qt.UserRole)
 ```
+
+### Using and extending from .ui files
+We can use `QUiLoader` to import a .ui file:
+```Python
+from PySide2 import QDialog, QtUiTools
+
+class TestApp(QtDialog):
+    def __init__(self):
+        super(TestApp, self).__init__()
+        self.window = QtUiTools.QUiLoader().load('Form.ui')
+    
+    def show(self):
+        self.window.show()
+```
+In the above code, we can make modifications to the UI (populating widgets, connecting signals, etc) by refering to the child elements of `self.window`.
