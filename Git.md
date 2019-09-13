@@ -16,3 +16,7 @@ $ git push -f origin master
 ```sh
 $ git push origin --delete <branch_name>
 ```
+
+
+### Git hooks are not working
+Make sure that hook file has executable permissions!
