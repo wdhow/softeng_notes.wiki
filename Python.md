@@ -53,3 +53,9 @@ class TestApp(QtDialog):
         self.window.show()
 ```
 In the above code, we can make modifications to the UI (populating widgets, connecting signals, etc) by refering to the child elements of `self.window`.
+
+
+### Passing arguments to Qt callbacks
+```Python
+combo.currentTextChanged[str].connect(lambda state, row=row: self.plugin_version_changed(state, row))
+```
