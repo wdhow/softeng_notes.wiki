@@ -59,3 +59,17 @@ In the above code, we can make modifications to the UI (populating widgets, conn
 ```Python
 combo.currentTextChanged[str].connect(lambda state, row=row: self.plugin_version_changed(state, row))
 ```
+
+
+### Ordered dictionaries
+Ordered dictionaries are useful. Use `collections.OrderedDict`:
+
+```Python
+>>> from collections import OrderedDict
+>>> d = OrderedDict()
+>>> d['a'] = 0
+>>> d['b'] = 1
+>>> d['c'] = 2
+>>> print(d)
+OrderedDict([('a', 0), ('b', 1), ('c'), 2)])
+```
